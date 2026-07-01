@@ -4,6 +4,10 @@
 
 🌐 **在线地址**：[blog.wingsapp.top](https://blog.wingsapp.top)
 
+## 📝 关于
+
+Wings 的个人博客，记录游戏体验、音乐分享、技术心得与生活感悟。
+
 ## ✨ 特性
 
 - ⚡ **Astro 7 + Svelte 5** — 极速静态站点生成

@@ -14,7 +14,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	mode: "local",
 
 	// 默认音量 (0-1)
-	volume: 0.7,
+	volume: 1.0,
 
 	// 播放模式：'list'=列表循环, 'one'=单曲循环, 'random'=随机播放
 	playMode: "list",
@@ -53,6 +53,13 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 				artist: "周杰伦",
 				url: "/assets/music/爱在西元前.mp3",
 				cover: "/assets/music/cover/爱在西元前-cover.jpg",
+				lrc: "",
+			},
+			{
+				name: "龙卷风",
+				artist: "周杰伦",
+				url: "/assets/music/龙卷风.mp3",
+				cover: "/assets/music/cover/龙卷风-cover.jpg",
 				lrc: "",
 			},
 		],

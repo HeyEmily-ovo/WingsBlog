@@ -693,19 +693,68 @@ const widgetId =
     ui.btnRepeat.addEventListener('click', function () { mgr.cyclePlayMode(); });
     ui.btnMute.addEventListener('click', function () { mgr.toggleMute(); });
 
-    ui.volContainer.addEventListener('click', function (e) {
-        var rect = ui.volContainer.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var val = Math.max(0, Math.min(1, x / rect.width));
-        mgr.setVolume(val);
-    });
+    // ── Drag helper ───────────────────────────────────────────
+    function addDragSupport(el, onUpdate, onEnd) {
+        var dragging = false, hasMoved = false;
+        function getRatio(e) {
+            var rect = el.getBoundingClientRect();
+            var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        }
+        el.addEventListener('mousedown', function (e) {
+            dragging = true; hasMoved = false;
+            onUpdate(getRatio(e));
+            e.preventDefault();
+        });
+        el.addEventListener('touchstart', function (e) {
+            dragging = true; hasMoved = false;
+            onUpdate(getRatio(e));
+        }, { passive: false });
+        document.addEventListener('mousemove', function (e) {
+            if (!dragging) return;
+            hasMoved = true;
+            onUpdate(getRatio(e));
+        });
+        document.addEventListener('touchmove', function (e) {
+            if (!dragging) return;
+            hasMoved = true;
+            onUpdate(getRatio(e));
+        }, { passive: false });
+        document.addEventListener('mouseup', function () {
+            if (!dragging) return;
+            dragging = false;
+            if (hasMoved && onEnd) onEnd();
+        });
+        document.addEventListener('touchend', function () {
+            if (!dragging) return;
+            dragging = false;
+            if (hasMoved && onEnd) onEnd();
+        });
+    }
 
-    ui.progressContainer.addEventListener('click', function (e) {
-        var rect = ui.progressContainer.getBoundingClientRect();
-        var clickX = e.clientX - rect.left;
-        var percent = Math.min(Math.max(clickX / rect.width, 0), 1);
-        mgr.seek(percent);
+    // ── Volume + Progress: drag support ──────────────────────
+    addDragSupport(ui.volContainer, function (x) { mgr.setVolume(x); });
+
+    var wasPlayingBeforeSeek = false;
+    ui.progressContainer.addEventListener('mousedown', function () {
+        var s = mgr.getState();
+        wasPlayingBeforeSeek = s.isPlaying;
+        if (s.isPlaying) mgr.togglePlay();
     });
+    ui.progressContainer.addEventListener('touchstart', function () {
+        var s = mgr.getState();
+        wasPlayingBeforeSeek = s.isPlaying;
+        if (s.isPlaying) mgr.togglePlay();
+    });
+    addDragSupport(ui.progressContainer,
+        function (x) { mgr.seek(x); },
+        function () {
+            if (wasPlayingBeforeSeek) {
+                mgr.togglePlay();
+                wasPlayingBeforeSeek = false;
+            }
+        }
+    );
 
     // ── Drawer logic (local state) ───────────────────────────
     ui.btnLrc.addEventListener('click', function () {

@@ -41,6 +41,9 @@ Wings Blog — 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭�
 - `profileConfig.ts` — 头像、昵称 Wings、签名、社交链接
 - `sidebarConfig.ts` — 侧边栏布局（left/right/both）、组件类型与顺序
 - `navBarConfig.ts` — 导航菜单结构，包含 LinkPresets 和动态配置
+- `backgroundWallpaper.ts` — 壁纸模式、桌面/移动端图片列表、轮播、水波纹、导航栏透明度等
+- `musicConfig.ts` — 音乐播放器（本地歌单/Meting API）、自动播放、默认音量、歌词
+- `galleryConfig.ts` — 相册列表（id/封面/名称/描述/地点/日期/标签/密码）
 - `commentConfig.ts` / `analyticsConfig.ts` / `fontConfig.ts` 等
 
 ### Layout System
@@ -70,7 +73,7 @@ Wings Blog — 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭�
 
 - **Biome** 强制：tab 缩进、双引号、推荐 lint 规则
 - `.svelte`/`.astro` 文件规则放宽（useConst off、noUnusedVariables off）
-- Commit 规范：**Conventional Commits**（`feat:`、`fix:`、`chore:` 等）
+- Commit 规范：**Conventional Commits**（`feat:`、`fix:`、`chore:` 等），commit message 使用 **English**
 
 ## Build Pipeline
 
@@ -88,3 +91,12 @@ Cloudflare Pages 构建配置：
 - 域名：`blog.wingsapp.top`（自定义）/ `wingsblog.pages.dev`（默认）
 
 如需使用 Cloudflare Workers 适配器（SSR），设置环境变量 `CF_WORKERS=true`。
+
+## Customizations
+
+- **打赏页面** 已关闭（`siteConfig.pages.sponsor: false`），文章页仅保留分享功能
+- **音乐播放器** 已启用自动播放（`MusicManager.astro` 中 `loadTrack(startIndex, true)`），默认音量最大
+- **音乐播放器** 音量条和进度条支持拖拽（`MusicPlayer.astro` 中 `addDragSupport`）
+- **壁纸** 已替换为自定义图片，桌面端 3 张 4K PNG、移动端 6 张 JPG
+- **相册** 当前有 Wings 和加密相册两个，可爱流萤已删除（图片移入加密相册）
+- **侧边栏** GitHub 链接指向 `HeyEmily-ovo`，邮箱 `mkwingsovo@gmail.com`
