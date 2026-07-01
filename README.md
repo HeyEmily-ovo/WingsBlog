@@ -2,7 +2,7 @@
 
 > 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭建的个人博客。
 
-🌐 **在线地址**：[wingsblog.wingsapp.top](https://wingsblog.wingsapp.top)
+🌐 **在线地址**：[blog.wingsapp.top](https://blog.wingsapp.top)
 
 ## ✨ 特性
 

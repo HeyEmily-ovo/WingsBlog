@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "You only get one shot, do not miss your chance to blow.",
 
 	// 站点 URL
-	site_url: "https://wingsblog.wingsapp.top",
+	site_url: "https://blog.wingsapp.top",
 
 	// 站点描述
 	description:

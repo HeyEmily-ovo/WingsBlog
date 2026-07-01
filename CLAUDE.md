@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Wings Blog — 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭建的个人博客。Firefly 是 [Fuwari](https://github.com/saicaca/fuwari) 的衍生主题，基于 **Astro 7** + **Svelte 5**，包含丰富的交互组件和高度可配置的模块化系统。站点语言为简体中文。
 
 - **仓库**: `HeyEmily-ovo/WingsBlog`
-- **域名**: `wingsblog.wingsapp.top` / `wingsblog.pages.dev`
+- **域名**: `blog.wingsapp.top` / `wingsblog.pages.dev`
 - **部署**: Cloudflare Pages（`master` 分支 push 自动部署）
 
 ## Commands
@@ -85,6 +85,6 @@ Wings Blog — 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭�
 Cloudflare Pages 构建配置：
 - Build command: `pnpm build`
 - Output directory: `dist`
-- 域名：`wingsblog.wingsapp.top`（自定义）/ `wingsblog.pages.dev`（默认）
+- 域名：`blog.wingsapp.top`（自定义）/ `wingsblog.pages.dev`（默认）
 
 如需使用 Cloudflare Workers 适配器（SSR），设置环境变量 `CF_WORKERS=true`。
