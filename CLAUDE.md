@@ -4,14 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Firefly is a feature-rich static blog theme built on **Astro 6** with **Svelte 5** for interactive components. It's a fork of [Fuwari](https://github.com/saicaca/fuwari) extended with extensive features. Primary language is Chinese (Simplified) with i18n for en, zh_TW, ja, ru.
+Wings Blog — 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭建的个人博客。Firefly 是 [Fuwari](https://github.com/saicaca/fuwari) 的衍生主题，基于 **Astro 7** + **Svelte 5**，包含丰富的交互组件和高度可配置的模块化系统。站点语言为简体中文。
+
+- **仓库**: `HeyEmily-ovo/WingsBlog`
+- **域名**: `wingsblog.wingsapp.top` / `wingsblog.pages.dev`
+- **部署**: Cloudflare Pages（`master` 分支 push 自动部署）
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build (icons → LQIPs → Astro build → Pagefind indexing) |
+| `pnpm build` | Production build（icons → LQIPs → Astro build → subset fonts → Pagefind index） |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
 | `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` |
@@ -19,63 +23,68 @@ Firefly is a feature-rich static blog theme built on **Astro 6** with **Svelte 5
 | `pnpm format` | Biome format |
 | `pnpm new-post <filename>` | Scaffold a new blog post |
 
-Package manager is **pnpm** (enforced). Node.js >= 22 required.
+包管理器强制使用 **pnpm**。Node.js >= 22。本机 pnpm 路径为 `C:/Users/MKWings/npm-global/`（通过 `npm install -g pnpm` 安装）。
 
 ## Architecture
 
 ### Astro + Svelte Hybrid
 
-- `.astro` components for static content and layouts
-- `.svelte` components for interactive UI (search, settings, pagination, archive) — mounted with `client:load` or `client:visible`
-- Swup.js handles SPA-like page transitions with multiple container targets
+- `.astro` 组件处理静态内容和布局
+- `.svelte` 组件处理交互式 UI（搜索、设置、分页、归档）— `client:load` / `client:visible`
+- Swup.js 实现 SPA 风格页面过渡
 
 ### Configuration-Driven
 
-All features are toggled/configured via TypeScript files in `src/config/`, exported through the barrel at `src/config/index.ts`. Key configs:
+所有功能通过 `src/config/` 中的 TypeScript 文件控制，统一通过 `src/config/index.ts` 导出。核心配置：
 
-- `siteConfig.ts` — core site settings, theme, pagination
-- `sidebarConfig.ts` — sidebar layout (left/right/both, widget ordering)
-- `commentConfig.ts`, `analyticsConfig.ts`, `fontConfig.ts`, etc.
+- `siteConfig.ts` — 站点标题/副标题/URL、主题色（hue: 200 青色）、分页、imageOptimization
+- `profileConfig.ts` — 头像、昵称 Wings、签名、社交链接
+- `sidebarConfig.ts` — 侧边栏布局（left/right/both）、组件类型与顺序
+- `navBarConfig.ts` — 导航菜单结构，包含 LinkPresets 和动态配置
+- `commentConfig.ts` / `analyticsConfig.ts` / `fontConfig.ts` 等
 
 ### Layout System
 
-- `Layout.astro` — base HTML shell (head, body, theme init, analytics, Swup hooks)
-- `MainGridLayout.astro` — full page grid with sidebar(s), navbar, wallpaper, footer
+- `Layout.astro` — HTML 外壳（head、body、主题初始化、分析、Swup 钩子）
+- `MainGridLayout.astro` — 完整页面网格（侧边栏、导航栏、壁纸、页脚）
 
 ### Content Collections
 
-Defined in `src/content.config.ts`:
-- `posts` — blog posts (`.md`/`.mdx`) with frontmatter: title, published, tags, category, draft, pinned, password, comment, etc.
-- `spec` — special pages (about, guestbook)
+定义在 `src/content.config.ts`：
+- `posts` — `.md`/`.mdx` 博客文章，支持 frontmatter：title、published、tags、category、draft、pinned、password 等
+- `spec` — 特殊页面（about.md、friends.mdx、guestbook.md）
 
 ### Key Directories
 
-- `src/components/` — organized by domain: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`
-- `src/plugins/` — 15 custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, GitHub cards, reading time, etc.)
-- `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`
-- `src/utils/` — content sorting, crypto (encrypted posts), date formatting, image processing/LQIP, TOC generation
-- `src/pages/` — Astro file-based routing
-- `scripts/` — build-time utilities (`generate-icons.js`, `generate-lqips.ts`, `new-post.js`)
+- `src/components/` — 按领域组织：`analytics/`、`comment/`、`common/`、`controls/`、`features/`、`layout/`、`misc/`、`pages/`、`widget/`
+- `src/plugins/` — 15 个自定义 remark/rehype 插件（Mermaid、PlantUML、KaTeX、GitHub cards、阅读时间等）
+- `src/i18n/` — 翻译键 `i18nKey.ts`，语言文件 `languages/*.ts`，查找 `translation.ts`
+- `src/utils/` — 内容排序、加密文章、日期格式化、图像处理/LQIP、TOC 生成
+- `src/pages/` — Astro 文件路由
 
 ### Path Aliases (tsconfig.json)
 
-`@components/*`, `@assets/*`, `@constants/*`, `@utils/*`, `@i18n/*`, `@layouts/*` → `./src/<dir>/*`; `@/*` → `./src/*`
+`@components/*`、`@assets/*`、`@constants/*`、`@utils/*`、`@i18n/*`、`@layouts/*` → `./src/<dir>/*`；`@/*` → `./src/*`
 
 ## Code Style
 
-- **Biome** enforces: tab indentation, double quotes, recommended lint rules
-- Relaxed rules for `.svelte`/`.astro` files (useConst off, noUnusedVariables off)
-- Commit convention: **Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.)
+- **Biome** 强制：tab 缩进、双引号、推荐 lint 规则
+- `.svelte`/`.astro` 文件规则放宽（useConst off、noUnusedVariables off）
+- Commit 规范：**Conventional Commits**（`feat:`、`fix:`、`chore:` 等）
 
 ## Build Pipeline
 
-Multi-step: `scripts/generate-icons.js` → `scripts/generate-lqips.ts` → `astro build` → `pagefind --site dist`
+`scripts/generate-icons.js` → `scripts/generate-lqips.ts` → `astro build` → `scripts/subset-fonts.ts` → `pagefind --site dist`
 
-Icons/LQIP data are generated into `src/constants/` and committed. Regenerate with `pnpm icons` or `pnpm lqips`.
+图标/LQIP 数据生成到 `src/constants/` 并提交。单独生成：`pnpm icons` / `pnpm lqips`。
 
 ## Deployment
 
-- **Vercel** (default, `vercel.json`)
-- **Cloudflare Workers** (`wrangler.jsonc`, set `CF_WORKERS` env var)
-- Static output to `dist/`
+部署在 **Cloudflare Pages**，GitHub 仓库 `HeyEmily-ovo/WingsBlog` 的 `master` 分支 push 后自动构建部署。
 
+Cloudflare Pages 构建配置：
+- Build command: `pnpm build`
+- Output directory: `dist`
+- 域名：`wingsblog.wingsapp.top`（自定义）/ `wingsblog.pages.dev`（默认）
+
+如需使用 Cloudflare Workers 适配器（SSR），设置环境变量 `CF_WORKERS=true`。

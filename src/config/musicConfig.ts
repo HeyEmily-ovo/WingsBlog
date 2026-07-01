@@ -11,7 +11,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	showInNavbar: true,
 
 	// 使用方式："meting" 使用 Meting API，"local" 使用本地音乐列表
-	mode: "meting",
+	mode: "local",
 
 	// 默认音量 (0-1)
 	volume: 0.7,
@@ -22,7 +22,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	// 是否显启用歌词
 	showLyrics: true,
 
-	// Meting API 配置
+	// Meting API 配置（当前未使用，因为 mode 设为 "local"）
 	meting: {
 		// Meting API 地址
 		// 默认使用官方 API，也可以使用自定义 API
@@ -43,17 +43,16 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	},
 
 	// 本地音乐配置（当 mode 为 'local' 时使用）
-	// 1. 支持传入歌词文件的路径
-	// lrc: "/assets/music/lrc/使一颗心免于哀伤-哼唱.lrc",
-	// 2. 或者直接填入歌词字符串内容
-	// lrc: "[00:00.00]歌词内容...",
+	// 添加歌曲：在 playlist 数组中按格式添加即可
+	// 格式：{ name: "歌名", artist: "歌手", url: "/assets/music/文件名.mp3", cover: "/assets/music/cover/封面.webp", lrc: "" }
+	// lrc 字段可选：留空不显示歌词，或传入歌词文件路径 "/assets/music/lrc/歌词.lrc"
 	local: {
 		playlist: [
 			{
-				name: "使一颗心免于哀伤",
-				artist: "知更鸟 / HOYO-MiX / Chevy",
-				url: "/assets/music/使一颗心免于哀伤-哼唱.mp3",
-				cover: "/assets/music/cover/109951169585655912.webp",
+				name: "爱在西元前",
+				artist: "周杰伦",
+				url: "/assets/music/爱在西元前.flac",
+				cover: "/assets/music/cover/爱在西元前-cover.jpg",
 				lrc: "",
 			},
 		],

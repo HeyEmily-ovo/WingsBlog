@@ -13,7 +13,7 @@ lang: zh_CN
 
 经过一番折腾，Wings Blog 终于正式上线了！
 
-这个博客基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭建，使用 **Astro** 静态站点生成器，部署在 **Cloudflare Workers** 上。
+这个博客基于 [Firefly](https://github.com/CuteLeaf/Firefly) 主题搭建，使用 **Astro** 静态站点生成器，部署在 **Cloudflare Pages** 上。
 
 ### 📝 关于本站
 
@@ -23,10 +23,9 @@ lang: zh_CN
 
 - **框架**: Astro 7
 - **主题**: Firefly
-- **部署**: Cloudflare Workers
-- **样式**: Tailwind CSS 4
+- **部署**: Cloudflare Pages
+- **样式**: Tailwind CSS
 
 > You only get one shot, do not miss your chance to blow.
 
 感谢你的到访，敬请期待更多内容！
-
