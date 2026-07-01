@@ -51,7 +51,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 			{
 				name: "爱在西元前",
 				artist: "周杰伦",
-				url: "/assets/music/爱在西元前.flac",
+				url: "/assets/music/爱在西元前.mp3",
 				cover: "/assets/music/cover/爱在西元前-cover.jpg",
 				lrc: "",
 			},
