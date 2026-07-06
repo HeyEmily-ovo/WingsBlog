@@ -1,12 +1,13 @@
 ---
 title: Hello~~ Wings Blog 正式上线！
 published: 2026-07-01
-description: 'Wings Blog 的第一篇文章，聊聊这个站点的由来与愿景。'
-image: ''
+description: Wings Blog 的第一篇文章，聊聊这个站点的由来与愿景。
 tags: [博客, 随笔]
 category: 随笔
 draft: false
 lang: zh_CN
+pinned: false
+comment: true
 ---
 
 ## 🎉 欢迎来到 Wings Blog！
