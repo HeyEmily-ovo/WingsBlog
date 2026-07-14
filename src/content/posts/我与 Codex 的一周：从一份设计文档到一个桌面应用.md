@@ -4,7 +4,7 @@ published: 2026-07-14
 description: 记录一下WingsBlogManager的开发历程。
 tags: [博客, 技术]
 category: 技术
-draft: true
+draft: false
 lang: zh_CN
 pinned: false
 comment: true
