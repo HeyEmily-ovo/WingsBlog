@@ -18,7 +18,7 @@ comment: true
 
 ## 展示图：
 
-![image.png](/images/posts/paste-1784039438261.png)
+![首页.png](/images/posts/paste-1784039438261.png)
 
 <br />
 
