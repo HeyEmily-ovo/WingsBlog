@@ -10,7 +10,7 @@ pinned: false
 comment: true
 ---
 
-# 我与 Codex 的一周：从一份设计文档到一个桌面应用
+<br />
 
 > WingsBlogManager 是一个 Electron + Svelte 5 桌面应用，用于可视化管理个人博客的 21 个配置文件、文章、媒体资源和部署流程。从 7 月 3 日的第一条消息到 7 月 10 日的 Release 打包，我和 Codex 一起把它从零做到了交付，来做一个小小的复盘。
 
