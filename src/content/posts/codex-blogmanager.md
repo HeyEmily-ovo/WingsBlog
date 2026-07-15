@@ -20,8 +20,6 @@ comment: true
 
 ![首页](/images/posts/paste-1784039438261.png)
 
-<br />
-
 ## 一、项目缘起
 
 ### 痛点
