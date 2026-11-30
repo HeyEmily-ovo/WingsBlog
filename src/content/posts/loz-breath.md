@@ -14,7 +14,7 @@ comment: true
 
 <br />
 
-![The Legend of Zelda: Breath of the Wild)
+![The Legend of Zelda: Breath of the Wild](/images/posts/paste-1796035527437.jpg)
 
 <br />
 
